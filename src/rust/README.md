@@ -30,6 +30,13 @@ reuses the repo's udev rule and systemd unit with `ExecStart` pointed at the
 binary. If the Python service is installed, this replaces it under the same
 unit name. You can delete the leftover `/usr/local/bin/antec-display.py`.
 
+`install.sh` needs a terminal for sudo's password prompt. Run it in a terminal
+window, or give sudo a graphical prompt with `SUDO_ASKPASS` and `sudo -A`.
+
+Tested on the real panel under systemd: the temperatures update every second,
+and `systemctl stop antec-display` blanks the panel. A blanked panel shows no
+digits at all, so it looks switched off until the service starts again.
+
 ## Uninstall
 
 ```sh

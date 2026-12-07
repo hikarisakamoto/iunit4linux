@@ -26,6 +26,10 @@ systemctl status antec-display
 journalctl -u antec-display -f
 ```
 
+A Rust build of the same daemon is in [`src/rust/`](../src/rust/README.md). It
+installs as the same `antec-display` service, replacing this one, with its own
+`install.sh`.
+
 ## Build it yourself
 
 The repo also contains tutorials for reimplementing the daemon from scratch.
@@ -76,7 +80,9 @@ The payload is 12 bytes:
 | 11    | Checksum: `sum(bytes 0..10) & 0xFF`              |
 
 Digits are raw values, not ASCII: 44.3 °C is `0x04 0x04 0x03`. Sending
-`0xEE 0xEE 0xEE` for a digit triple blanks that half of the panel to `--.-`.
+`0xEE 0xEE 0xEE` for a digit triple blanks that half of the panel: it shows no
+digits at all, so a panel with both halves blanked looks switched off. The
+daemon does this when it stops.
 
 The packet always carries both temperatures; the physical button on the top I/O
 selects which one is shown.
@@ -106,8 +112,8 @@ USB ID rather than by `/dev/hidraw` number, but hardcoded sensor paths are not.
 
 ```sh
 sudo systemctl disable --now antec-display
-sudo rm /usr/local/bin/antec-display.py \
-        /etc/systemd/system/antec-display.service \
-        /etc/udev/rules.d/70-antec-display.rules
+sudo rm -f /usr/local/bin/antec-display.py /usr/local/bin/antec-display \
+           /etc/systemd/system/antec-display.service \
+           /etc/udev/rules.d/70-antec-display.rules
 sudo systemctl daemon-reload && sudo udevadm control --reload-rules
 ```

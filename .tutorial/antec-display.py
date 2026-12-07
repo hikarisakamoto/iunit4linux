@@ -9,7 +9,7 @@ Writes a 12-byte vendor HID output report to the panel once a second:
     byte  8..10  GPU temp    tens, ones, tenths
     byte  11     checksum    sum(bytes 0..10) & 0xFF
 
-A digit triple of 0xEE 0xEE 0xEE blanks that half of the panel to "--.-".
+A digit triple of 0xEE 0xEE 0xEE blanks that half of the panel (no digits shown).
 """
 
 import errno

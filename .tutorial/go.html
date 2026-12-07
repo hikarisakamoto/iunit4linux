@@ -1588,7 +1588,7 @@ func (d *display) send(p [12]byte) error {
 
   <div class="call check"><span class="tag">Checkpoint</span>
   <p>Build with <code>go build -o antec-display .</code> and run
-  <code>./antec-display</code> in the foreground. Press Ctrl-C: the panel should show <code>--.-</code> within
+  <code>./antec-display</code> in the foreground. Press Ctrl-C: the panel should go blank (no digits) within
   about a second and the process should exit 0 — check with <code>echo $?</code>. Then
   <code>kill -TERM</code> the PID and confirm identical behaviour.</p>
   <p>Then <code>kill -KILL</code> it. The panel keeps its stale reading, because SIGKILL cannot

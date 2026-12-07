@@ -377,10 +377,11 @@ crw------- 1 root root 243, 0 Aug  6 21:42 /dev/hidraw0</code></pre></div>
   (<code>0x34 0x34 0x33</code>).</p>
 
   <h3>Blanking</h3>
-  <p>Sending <code>0xEE 0xEE 0xEE</code> in place of a digit triple blanks that half of the panel
-  to <code>--.-</code>. Useful in three situations: a sensor you could not find, a reading that
-  failed this tick, and shutdown — so the panel is not left showing a stale number after your
-  process exits.</p>
+  <p>Sending <code>0xEE 0xEE 0xEE</code> in place of a digit triple blanks that half of the panel.
+  On the panel this repo is tested with, a blanked half shows no digits at all, not
+  <code>--.-</code>, so with both halves blanked the panel looks switched off. Blanking is useful in
+  three situations: a sensor you could not find, a reading that failed this tick, and shutdown —
+  so the panel is not left showing a stale number after your process exits.</p>
 
   <h3>Two test vectors</h3>
   <p>Every checkpoint in both tutorials uses these:</p>

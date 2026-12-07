@@ -106,7 +106,7 @@ fn serve<W: Write>(
         sleep_unless_stopped(stop, wait);
     }
 
-    // Nothing else refreshes the panel, so leave it showing --.- rather than
+    // Nothing else refreshes the panel, so leave it blank rather than showing
     // a reading that goes stale. If the panel had been closed after an error,
     // this looks for it once more. SIGKILL skips all of this.
     log("stopping; blanking the panel".to_owned());
@@ -186,7 +186,7 @@ fn read_or_blank(
         }
         Err(e) => {
             if latch.set(e.to_string()) {
-                log(format!("{what}: {e}; showing --.-"));
+                log(format!("{what}: {e}; blanking its half of the panel"));
             }
             None
         }
@@ -317,7 +317,10 @@ mod tests {
         }
 
         assert_eq!(lines.len(), 2, "{lines:?}");
-        assert!(lines[0].starts_with("cpu: read ") && lines[0].ends_with("showing --.-"));
+        assert!(
+            lines[0].starts_with("cpu: read ")
+                && lines[0].ends_with("blanking its half of the panel")
+        );
         assert_eq!(lines[1], "cpu: reading again");
     }
 

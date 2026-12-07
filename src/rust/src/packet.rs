@@ -11,7 +11,7 @@
 const HEADER: [u8; 2] = [0x55, 0xAA];
 const COMMAND: [u8; 3] = [0x01, 0x01, 0x06];
 
-/// A digit triple of 0xEE blanks that half of the panel to `--.-`.
+/// A digit triple of 0xEE blanks that half of the panel: it shows no digits.
 const BLANK: [u8; 3] = [0xEE, 0xEE, 0xEE];
 
 /// Payload length, not counting the report-ID byte hidraw wants in front.
