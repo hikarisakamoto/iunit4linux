@@ -97,13 +97,21 @@ Auto-detected: `k10temp`/`coretemp` for the CPU, `amdgpu` for the GPU.
 When two `amdgpu` devices exist (discrete card plus an integrated one on Ryzen
 desktop CPUs), the one exposing the most sensors is picked as the discrete card.
 
-Override either sensor with an environment variable, e.g. in a systemd drop-in:
+Override either sensor, or the update interval in seconds, with an environment
+variable in a systemd drop-in. `sudo systemctl edit antec-display` opens one in
+an editor; the file it creates looks like this:
 
-```sh
-ANTEC_CPU_SENSOR=/sys/class/hwmon/hwmon4/temp1_input
-ANTEC_GPU_SENSOR=/sys/class/hwmon/hwmon2/temp2_input
-ANTEC_INTERVAL=1.0
+```ini
+# /etc/systemd/system/antec-display.service.d/override.conf
+[Service]
+Environment=ANTEC_CPU_SENSOR=/sys/class/hwmon/hwmon4/temp1_input
+Environment=ANTEC_GPU_SENSOR=/sys/class/hwmon/hwmon2/temp2_input
+Environment=ANTEC_INTERVAL=2
 ```
+
+Bare `NAME=value` lines without `Environment=` are ignored. After editing the
+file by hand, run `sudo systemctl daemon-reload && sudo systemctl restart
+antec-display`.
 
 `hwmon` numbering is not stable across reboots — the display itself is found by
 USB ID rather than by `/dev/hidraw` number, but hardcoded sensor paths are not.

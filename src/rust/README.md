@@ -50,7 +50,18 @@ sudo systemctl daemon-reload && sudo udevadm control --reload-rules
 ## Configuration
 
 These are the same environment variables as the Python daemon. Set them in a
-systemd drop-in (`systemctl edit antec-display`):
+systemd drop-in:
+
+```ini
+# /etc/systemd/system/antec-display.service.d/override.conf
+[Service]
+Environment=ANTEC_INTERVAL=2
+```
+
+`sudo systemctl edit antec-display` creates that file in an editor. Without a
+terminal, write it with `sudo install -D -m 0644` and run
+`sudo systemctl daemon-reload && sudo systemctl restart antec-display`. The
+drop-in survives `install.sh`, which only replaces the unit file itself.
 
 | Variable           | Default                           | Meaning                                  |
 |--------------------|-----------------------------------|------------------------------------------|
@@ -58,8 +69,10 @@ systemd drop-in (`systemctl edit antec-display`):
 | `ANTEC_GPU_SENSOR` | `amdgpu` edge, discrete card      | Path to a `temp*_input` file             |
 | `ANTEC_INTERVAL`   | `1.0`                             | Seconds between updates, (0, 3600]       |
 
-An empty variable is treated as unset. An invalid `ANTEC_INTERVAL` is an error at
-startup.
+An empty variable is treated as unset. An invalid `ANTEC_INTERVAL` stops the
+daemon at startup: the panel stays dark, systemd retries every 5 s, and
+`journalctl -u antec-display` shows why. Very small intervals are accepted, but
+below about 0.5 s they add USB writes with no visible benefit.
 
 ## Differences from the Python daemon
 
