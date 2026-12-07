@@ -943,7 +943,7 @@ impl Display {
   and check the flag between them.</p></div>
 
   <div class="call check"><span class="tag">Checkpoint</span>
-  <p>Foreground, Ctrl-C: the panel shows <code>--.-</code> within about a second and the process
+  <p>Foreground, Ctrl-C: the panel goes blank (no digits) within about a second and the process
   exits 0 — check with <code>echo $?</code>. Then <code>kill -TERM</code> the PID and confirm
   identical behaviour.</p>
   <p>Then <code>kill -KILL</code> it. The panel keeps its stale reading — SIGKILL cannot be

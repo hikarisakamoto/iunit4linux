@@ -1,0 +1,13 @@
+[package]
+name = "antec-display"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Drives the Antec case temperature panel (USB 2022:0522) from Linux hwmon"
+publish = false
+
+[dependencies]
+# Already pulled in by signal-hook; used directly for EINVAL/EMSGSIZE, whose
+# values differ between Linux architectures.
+libc = "0.2.191"
+signal-hook = "0.4.6"
